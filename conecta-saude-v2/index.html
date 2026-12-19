@@ -31,7 +31,7 @@
                     </a>
                     <a class="atalho verde" href="#atendimento">
                         <strong>Onde encontrar atendimento</strong>
-                        <span>UBS, UPAs, hospitais e hemocentros perto de você</span>
+                        <span>UBS, UPAs, hospitais e hemocentros perto de você.</span>
                     </a>
                     <a class="atalho verde" href="#vacinacao">
                         <strong>Vacinação</strong>
@@ -54,7 +54,9 @@
 
         <!-- Doe sangue -->
         <section id="doacao" class="bloco">
-            <h2 class="titulo-secao">Doe sangue <span class="gota" aria-hidden="true"></span></h2>
+            <h2 class="titulo-secao">
+                Doe sangue <i class="fa-solid fa-hand-holding-droplet" aria-hidden="true"></i>
+            </h2>
 
             <p class="rotulo contorno">Informações necessárias</p>
             <div class="carrossel">
@@ -81,7 +83,7 @@
             <p class="rotulo contorno">Saiba onde doar</p>
             <div class="painel-mapa">
                 <div class="busca">
-                    <h3>Hemocentros perto de você</h3>
+                    <h3>Hemocentros perto de você.</h3>
                     <input id="busca" type="search" placeholder="Digite sua cidade, bairro ou CEP" aria-label="Cidade, bairro ou CEP">
                     <button type="button" class="btn-local" id="btn-local-doacao">
                         <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Usar minha localização
@@ -127,7 +129,7 @@
 
             <div class="painel-mapa">
                 <div class="busca">
-                    <h3>UBS, UPAs, Hospitais e hemocentros perto de você</h3>
+                    <h3>UBS, UPAs, Hospitais e hemocentros perto de você.</h3>
                     <input id="busca-atend" type="search" placeholder="Digite sua cidade, bairro ou CEP" aria-label="Seu endereço">
 
                     <div class="filtros" id="filtros-atend">
@@ -146,7 +148,7 @@
                     src="https://www.google.com/maps?q=UBS+UPA+hospital+hemocentro&output=embed"></iframe>
             </div>
 
-            <p class="rotulo vac espaco">Qual lugar procurar?</p>
+            <p class="rotulo vac espaco" id="sintomas">Qual lugar procurar?</p>
             <p class="aviso">
                 <b>Risco de vida? Ligue 192 (SAMU).</b> Esta tabela é uma orientação geral e não substitui
                 a avaliação de um profissional de saúde. Os serviços podem variar em cada cidade.
@@ -197,7 +199,9 @@
 
         <!-- Vacinação -->
         <section id="vacinacao" class="bloco">
-            <h2 class="titulo-secao titulo-verde">Vacinação</h2>
+            <h2 class="titulo-secao titulo-verde">
+                Vacinação <i class="fa-solid fa-syringe" aria-hidden="true"></i>
+            </h2>
 
             <p class="rotulo vac">Vacinas protegem você e quem está perto</p>
             <p class="aviso">
@@ -210,7 +214,7 @@
                 <table id="calendario"></table>
             </div>
 
-            <p class="rotulo vac espaco">Campanhas em destaque</p>
+            <p class="rotulo vac espaco" id="campanhas-destaque">Campanhas em destaque</p>
             <p class="texto-central">
                 Mesmo fora dos períodos específicos de mobilização nacional, todas as vacinas do
                 Calendário Nacional de Vacinação seguem disponíveis gratuitamente o ano inteiro nas
@@ -223,10 +227,10 @@
                 <div class="pontos" id="pontos"></div>
             </div>
 
-            <p class="rotulo vac espaco">Saiba onde se vacinar</p>
+            <p class="rotulo vac espaco" id="locais-vacina">Saiba onde se vacinar</p>
             <div class="painel-mapa">
                 <div class="busca">
-                    <h3>Unidades Básicas de Saúde (UBS) próximas a você</h3>
+                    <h3>Unidades Básicas de Saúde (UBS) próximas a você.</h3>
                     <input id="busca-ubs" type="search" placeholder="Digite sua cidade, bairro ou CEP" aria-label="Seu endereço">
                     <button type="button" class="btn-local" id="btn-local">
                         <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Usar minha localização
@@ -246,7 +250,7 @@
             <p class="rotulo contorno">Hábitos que previnem doenças</p>
             <div class="habitos" id="habitos"></div>
 
-            <p class="rotulo contorno espaco">Mitos e Verdades</p>
+            <p class="rotulo contorno espaco" id="mitos-verdades">Mitos e Verdades</p>
             <div class="carrossel mitos">
                 <button class="seta" id="anterior-mitos" aria-label="Cards anteriores">◀</button>
                 <div class="cards">
@@ -266,11 +270,44 @@
     <div class="navflutuante" id="navflutuante">
         <nav class="nf-menu" id="nf-menu" aria-label="Ir para uma seção">
             <a href="#inicio"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
-            <a href="#doacao" data-secao><i class="fa-solid fa-droplet" aria-hidden="true"></i> Doe sangue</a>
-            <a href="#compatibilidade" data-secao><i class="fa-solid fa-table" aria-hidden="true"></i> Compatibilidade</a>
-            <a href="#atendimento" data-secao><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Atendimento</a>
-            <a href="#vacinacao" data-secao><i class="fa-solid fa-syringe" aria-hidden="true"></i> Vacinação</a>
-            <a href="#prevencao" data-secao><i class="fa-regular fa-heart" aria-hidden="true"></i> Prevenção</a>
+            <div class="nf-grupo">
+                <button type="button" aria-expanded="false">
+                    <i class="fa-solid fa-hand-holding-droplet" aria-hidden="true"></i> Doe sangue <i class="fa-solid fa-chevron-down nf-seta" aria-hidden="true"></i>
+                </button>
+                <div class="nf-sub">
+                    <a href="#doacao">Informações</a>
+                    <a href="#onde-doar">Locais</a>
+                    <a href="#compatibilidade">Compatibilidade</a>
+                </div>
+            </div>
+            <div class="nf-grupo">
+                <button type="button" aria-expanded="false">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Atendimento <i class="fa-solid fa-chevron-down nf-seta" aria-hidden="true"></i>
+                </button>
+                <div class="nf-sub">
+                    <a href="#atendimento">Locais</a>
+                    <a href="#sintomas">Sintomas</a>
+                </div>
+            </div>
+            <div class="nf-grupo">
+                <button type="button" aria-expanded="false">
+                    <i class="fa-solid fa-syringe" aria-hidden="true"></i> Vacinação <i class="fa-solid fa-chevron-down nf-seta" aria-hidden="true"></i>
+                </button>
+                <div class="nf-sub">
+                    <a href="#vacinacao">Vacinas</a>
+                    <a href="#campanhas-destaque">Campanhas</a>
+                    <a href="#locais-vacina">Locais</a>
+                </div>
+            </div>
+            <div class="nf-grupo">
+                <button type="button" aria-expanded="false">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Prevenção <i class="fa-solid fa-chevron-down nf-seta" aria-hidden="true"></i>
+                </button>
+                <div class="nf-sub">
+                    <a href="#prevencao">Hábitos</a>
+                    <a href="#mitos-verdades">Mitos e Verdades</a>
+                </div>
+            </div>
         </nav>
         <button type="button" id="nf-botao" aria-expanded="false" aria-controls="nf-menu" aria-label="Abrir menu de navegação">
             <i class="fa-solid fa-compass" aria-hidden="true"></i>

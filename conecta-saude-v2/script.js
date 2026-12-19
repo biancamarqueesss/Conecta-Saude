@@ -245,24 +245,21 @@ const campanhas = [
         imagem: 'images/campanhas/gripe.jpg',
         link: 'https://www.gov.br/saude/pt-br/vacinacao',
         ajuste: 'contain',   // mostra o cartaz inteiro
-        fundo: '#064b27',    // cor que preenche as sobras
-        legenda: false       // o cartaz já tem texto
+        fundo: '#064b27'     // cor que preenche as sobras
     },
     {
         titulo: 'Multivacinação: crianças e adolescentes menores de 15 anos',
         imagem: 'images/campanhas/multivacinacao.jpg',
         link: 'https://www.gov.br/saude/pt-br/vacinacao',
         ajuste: 'contain',
-        fundo: '#ffffff',
-        legenda: false
+        fundo: '#ffffff'
     },
     {
         titulo: 'Vacinação contra a dengue',
         imagem: 'images/campanhas/dengue.jpg',
         link: 'https://www.gov.br/saude/pt-br/vacinacao',
         ajuste: 'cover',     // preenche o card, cortando um pouco as laterais
-        fundo: '#1e5b2a',
-        legenda: true        // a arte não tem texto, então mostramos o título
+        fundo: '#1e5b2a'
     }
 ];
 
@@ -273,9 +270,8 @@ let relogio;
 trilhoCampanhas.innerHTML = campanhas
     .map((c) => `
         <a class="slide" href="${c.link}" target="_blank" rel="noopener" style="background:${c.fundo}">
-            <img src="${c.imagem}" alt="${c.titulo}" style="object-fit:${c.ajuste}"
-                 onerror="this.parentElement.classList.add('sem-imagem'); this.remove()">
-            <span class="${c.legenda ? 'mostrar' : ''}">${c.titulo}</span>
+            <img src="${c.imagem}" alt="${c.titulo}" style="object-fit:${c.ajuste}" onerror="this.remove()">
+            <span>${c.titulo}</span>
         </a>`)
     .join('');
 
@@ -405,12 +401,23 @@ criarCarrossel({ trilho: '#trilho-mitos', anterior: '#anterior-mitos', proximo: 
 /* ===== Botão flutuante de navegação ===== */
 const flutuante = $('#navflutuante');
 const botaoNav = $('#nf-botao');
-const linksNav = $$('#nf-menu a[data-secao]');
+const grupos = $$('.nf-grupo');
+const linksNav = $$('.nf-sub a');
+let grupoAtual = null; // grupo da seção em que a pessoa está
+
+// Abre as subcategorias de um grupo e fecha as outras (sem argumento, fecha todas)
+function expandirGrupo(grupo) {
+    grupos.forEach((g) => {
+        g.classList.toggle('aberto', g === grupo);
+        g.querySelector('button').setAttribute('aria-expanded', g === grupo);
+    });
+}
 
 function abrirMenuNav(abrir) {
     flutuante.classList.toggle('aberto', abrir);
     botaoNav.setAttribute('aria-expanded', abrir);
     botaoNav.setAttribute('aria-label', abrir ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    expandirGrupo(abrir ? grupoAtual : null); // ao abrir, já mostra as opções da seção atual
 }
 
 function atualizarNavegacao() {
@@ -419,12 +426,15 @@ function atualizarNavegacao() {
     flutuante.classList.toggle('visivel', aparece);
     if (!aparece) abrirMenuNav(false);
 
-    // Destaca no menu a seção em que a pessoa está
+    // Destaca a subcategoria e o grupo da seção em que a pessoa está
     let atual = null;
     linksNav.forEach((link) => {
         if ($(link.hash).getBoundingClientRect().top <= innerHeight * 0.4) atual = link;
     });
     linksNav.forEach((link) => link.classList.toggle('ativo', link === atual));
+
+    grupoAtual = atual ? atual.closest('.nf-grupo') : null;
+    grupos.forEach((g) => g.classList.toggle('ativo', g === grupoAtual));
 }
 
 // No máximo uma atualização por quadro, para não pesar na rolagem
@@ -443,7 +453,11 @@ addEventListener('resize', aoRolar);
 
 botaoNav.onclick = () => abrirMenuNav(!flutuante.classList.contains('aberto'));
 
-// Fecha o menu ao escolher uma seção, ao clicar fora ou ao apertar Esc
+grupos.forEach((g) => {
+    g.querySelector('button').onclick = () => expandirGrupo(g.classList.contains('aberto') ? null : g);
+});
+
+// Fecha o menu ao escolher um destino, ao clicar fora ou ao apertar Esc
 $$('#navflutuante a').forEach((link) => { link.onclick = () => abrirMenuNav(false); });
 
 document.addEventListener('click', (evento) => {
