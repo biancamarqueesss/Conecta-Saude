@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conecta Saúde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <a class="logo" href="#inicio">✚ Conecta Saúde</a>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section id="inicio" class="hero">
+            <div class="hero-titulo">
+                <h1>Sua saúde mais perto de você!</h1>
+            </div>
+
+            <div class="hero-acesso">
+                <p class="rotulo">Do que você precisa hoje?</p>
+                <div class="atalhos">
+                    <a class="atalho vermelho" href="#doacao">
+                        <strong>Doar sangue</strong>
+                        <span>Compatibilidade, orientações e locais de doação.</span>
+                    </a>
+                    <a class="atalho verde" href="#atendimento">
+                        <strong>Onde encontrar atendimento</strong>
+                        <span>UBS, UPAs, hospitais e hemocentros perto de você</span>
+                    </a>
+                    <a class="atalho verde" href="#vacinacao">
+                        <strong>Vacinação</strong>
+                        <span>Informações, campanhas e localização.</span>
+                    </a>
+                    <a class="atalho vermelho" href="#prevencao">
+                        <strong>Saúde e prevenção</strong>
+                        <span>Informações educativas e conscientização.</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Telefones úteis -->
+        <section class="telefones">
+            <a class="tel verde" href="tel:188"><strong>CVV</strong><span>Ligue 188</span></a>
+            <a class="tel vermelho grande" href="tel:192"><strong>Emergência</strong><span>Ligue 192 (SAMU)</span></a>
+            <a class="tel verde" href="tel:136"><strong>Dúvidas SUS</strong><span>Ligue 136</span></a>
+        </section>
+
+        <!-- Doe sangue -->
+        <section id="doacao" class="bloco">
+            <h2 class="titulo-secao">Doe sangue <span class="gota" aria-hidden="true"></span></h2>
+
+            <p class="rotulo contorno">Informações necessárias</p>
+            <div class="carrossel">
+                <button class="seta" id="anterior" aria-label="Cards anteriores">◀</button>
+                <div class="cards">
+                    <div class="trilho" id="trilho"></div>
+                </div>
+                <button class="seta" id="proximo" aria-label="Próximos cards">▶</button>
+            </div>
+
+            <p class="rotulo contorno">Doar sangue salva vidas</p>
+            <p class="texto-central">
+                A doação de sangue é um ato essencial de solidariedade, pois é a única forma de repor
+                um tecido que não pode ser produzido artificialmente. Uma única doação pode beneficiar
+                até quatro pessoas, contribuindo para salvar vidas em emergências, cirurgias e
+                tratamentos contínuos, como quimioterapia e transplantes. Manter os estoques abastecidos
+                é fundamental para garantir que os pacientes recebam o atendimento necessário sempre
+                que precisarem.
+            </p>
+        </section>
+
+        <!-- Saiba onde doar -->
+        <section id="onde-doar" class="bloco">
+            <p class="rotulo contorno">Saiba onde doar</p>
+            <div class="painel-mapa">
+                <div class="busca">
+                    <h3>Hemocentros perto de você</h3>
+                    <input id="busca" type="search" placeholder="Digite sua cidade, bairro ou CEP" aria-label="Cidade, bairro ou CEP">
+                    <button type="button" class="btn-local" id="btn-local-doacao">
+                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Usar minha localização
+                    </button>
+                </div>
+                <iframe id="mapa" title="Mapa de hemocentros" loading="lazy"
+                    src="https://www.google.com/maps?q=hemocentro&output=embed"></iframe>
+            </div>
+        </section>
+
+        <!-- Compatibilidade sanguínea -->
+        <section id="compatibilidade" class="bloco">
+            <p class="rotulo contorno">Compatibilidade sanguínea</p>
+
+            <div class="tabela-caixa">
+                <table id="tabela">
+                    <thead>
+                        <tr><th>TIPO SANGUÍNEO</th><th>DOA PARA...</th><th>RECEBE DE...</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr tabindex="0"><td>A+</td><td>A+, AB+</td><td>A+, A-, O+, O-</td></tr>
+                        <tr tabindex="0"><td>B+</td><td>B+, AB+</td><td>B+, B-, O+, O-</td></tr>
+                        <tr tabindex="0"><td>AB+</td><td>AB+</td><td>Todos os tipos</td></tr>
+                        <tr tabindex="0"><td>O+</td><td>A+, B+, AB+, O+</td><td>O+, O-</td></tr>
+                        <tr tabindex="0"><td>A-</td><td>A-, A+, AB-, AB+</td><td>A-, O-</td></tr>
+                        <tr tabindex="0"><td>B-</td><td>B-, B+, AB-, AB+</td><td>B-, O-</td></tr>
+                        <tr tabindex="0"><td>AB-</td><td>AB-, AB+</td><td>AB-, A-, B-, O-</td></tr>
+                        <tr tabindex="0"><td>O-</td><td>Todos os tipos</td><td>O-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="detalhe" id="detalhe" aria-live="polite">
+                <p class="dica">Clique em uma linha da tabela para ver os detalhes.</p>
+            </div>
+        </section>
+
+        <!-- Onde encontrar atendimento -->
+        <section id="atendimento" class="bloco">
+            <h2 class="titulo-secao titulo-verde">
+                Onde encontrar atendimento <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            </h2>
+
+            <div class="painel-mapa">
+                <div class="busca">
+                    <h3>UBS, UPAs, Hospitais e hemocentros perto de você</h3>
+                    <input id="busca-atend" type="search" placeholder="Digite sua cidade, bairro ou CEP" aria-label="Seu endereço">
+
+                    <div class="filtros" id="filtros-atend">
+                        <button type="button" class="faixa ativa" data-tipo="todos">Todos</button>
+                        <button type="button" class="faixa" data-tipo="ubs">UBS</button>
+                        <button type="button" class="faixa" data-tipo="upa">UPA</button>
+                        <button type="button" class="faixa" data-tipo="hospital">Hospitais</button>
+                        <button type="button" class="faixa" data-tipo="hemocentro">Hemocentros</button>
+                    </div>
+
+                    <button type="button" class="btn-local" id="btn-local-atend">
+                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Usar minha localização
+                    </button>
+                </div>
+                <iframe id="mapa-atend" title="Mapa de serviços de saúde" loading="lazy"
+                    src="https://www.google.com/maps?q=UBS+UPA+hospital+hemocentro&output=embed"></iframe>
+            </div>
+
+            <p class="rotulo vac espaco">Qual lugar procurar?</p>
+            <p class="aviso">
+                <b>Risco de vida? Ligue 192 (SAMU).</b> Esta tabela é uma orientação geral e não substitui
+                a avaliação de um profissional de saúde. Os serviços podem variar em cada cidade.
+            </p>
+
+            <div class="quadro-menta">
+                <table class="tabela-guia">
+                    <thead>
+                        <tr><th>Situação ou sintoma</th><th>Onde procurar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Gripe, resfriado, febre baixa, dor de garganta, tosse leve</th>
+                            <td><span class="tag ubs">UBS</span> Se piorar, procure a UPA.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Consulta de rotina, pressão alta e diabetes, pré-natal, curativos, vacinas, receitas de uso contínuo</th>
+                            <td><span class="tag ubs">UBS</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Suspeita de dengue: febre, dor no corpo, manchas na pele</th>
+                            <td><span class="tag ubs">UBS</span> ou <span class="tag upa">UPA</span>. Com dor forte na barriga, vômitos que não param ou sangramento, vá logo à <span class="tag upa">UPA</span> ou ao <span class="tag hosp">Hospital</span>.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Febre alta que não cede, dor forte, vômito ou diarreia intensos, crise de asma, corte que precisa de pontos, suspeita de fratura</th>
+                            <td><span class="tag upa">UPA</span> (funciona 24 horas)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Dor no peito, falta de ar intensa, sinais de AVC (boca torta, fala enrolada, fraqueza de um lado), convulsão, desmaio, hemorragia grave, acidente grave</th>
+                            <td><span class="tag samu">Ligue 192 (SAMU)</span> ou vá ao <span class="tag hosp">Hospital</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Gestante com sangramento, perda de líquido, dor forte, bebê sem mexer ou trabalho de parto</th>
+                            <td><span class="tag hosp">Hospital ou maternidade</span>. Se for grave, ligue 192.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Crise de ansiedade, tristeza profunda, pensamentos de se machucar</th>
+                            <td>Converse com a <span class="tag ubs">UBS</span> ou procure um CAPS. Ligue <b>188 (CVV)</b>, 24 horas. Em risco imediato, ligue 192.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Quero doar sangue ou tenho dúvidas sobre transfusão</th>
+                            <td><span class="tag hemo">Hemocentro</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Vacinação -->
+        <section id="vacinacao" class="bloco">
+            <h2 class="titulo-secao titulo-verde">Vacinação</h2>
+
+            <p class="rotulo vac">Vacinas protegem você e quem está perto</p>
+            <p class="aviso">
+                Escolha a fase da vida. É um resumo: confirme no
+                <a href="https://www.gov.br/saude/pt-br/vacinacao/calendario" target="_blank" rel="noopener">calendário oficial</a>
+                ou na UBS.
+            </p>
+            <div class="faixas" id="faixas"></div>
+            <div class="quadro-menta">
+                <table id="calendario"></table>
+            </div>
+
+            <p class="rotulo vac espaco">Campanhas em destaque</p>
+            <p class="texto-central">
+                Mesmo fora dos períodos específicos de mobilização nacional, todas as vacinas do
+                Calendário Nacional de Vacinação seguem disponíveis gratuitamente o ano inteiro nas
+                Unidades Básicas de Saúde (UBSs) pelo SUS.
+            </p>
+            <div class="campanhas">
+                <div class="slides-janela" id="slides-janela">
+                    <div class="slides" id="slides"></div>
+                </div>
+                <div class="pontos" id="pontos"></div>
+            </div>
+
+            <p class="rotulo vac espaco">Saiba onde se vacinar</p>
+            <div class="painel-mapa">
+                <div class="busca">
+                    <h3>Unidades Básicas de Saúde (UBS) próximas a você</h3>
+                    <input id="busca-ubs" type="search" placeholder="Digite sua cidade, bairro ou CEP" aria-label="Seu endereço">
+                    <button type="button" class="btn-local" id="btn-local">
+                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Usar minha localização
+                    </button>
+                </div>
+                <iframe id="mapa-ubs" title="Mapa de UBS" loading="lazy"
+                    src="https://www.google.com/maps?q=UBS&output=embed"></iframe>
+            </div>
+        </section>
+
+        <!-- Saúde e prevenção -->
+        <section id="prevencao" class="bloco">
+            <h2 class="titulo-secao">
+                Saúde e Prevenção <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            </h2>
+
+            <p class="rotulo contorno">Hábitos que previnem doenças</p>
+            <div class="habitos" id="habitos"></div>
+
+            <p class="rotulo contorno espaco">Mitos e Verdades</p>
+            <div class="carrossel mitos">
+                <button class="seta" id="anterior-mitos" aria-label="Cards anteriores">◀</button>
+                <div class="cards">
+                    <div class="trilho" id="trilho-mitos"></div>
+                </div>
+                <button class="seta" id="proximo-mitos" aria-label="Próximos cards">▶</button>
+            </div>
+            <p class="aviso">
+                Conteúdo educativo. Na dúvida, procure a UBS ou consulte
+                <a href="https://www.gov.br/saude" target="_blank" rel="noopener">gov.br/saude</a>.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Botão flutuante de navegação -->
+    <div class="navflutuante" id="navflutuante">
+        <nav class="nf-menu" id="nf-menu" aria-label="Ir para uma seção">
+            <a href="#inicio"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Voltar ao topo</a>
+            <a href="#doacao" data-secao><i class="fa-solid fa-droplet" aria-hidden="true"></i> Doe sangue</a>
+            <a href="#compatibilidade" data-secao><i class="fa-solid fa-table" aria-hidden="true"></i> Compatibilidade</a>
+            <a href="#atendimento" data-secao><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Atendimento</a>
+            <a href="#vacinacao" data-secao><i class="fa-solid fa-syringe" aria-hidden="true"></i> Vacinação</a>
+            <a href="#prevencao" data-secao><i class="fa-regular fa-heart" aria-hidden="true"></i> Prevenção</a>
+        </nav>
+        <button type="button" id="nf-botao" aria-expanded="false" aria-controls="nf-menu" aria-label="Abrir menu de navegação">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
